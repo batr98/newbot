@@ -55,10 +55,21 @@ TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip() or None
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip() or None
 GEMINI_MODEL = (os.getenv("GEMINI_MODEL", "gemini-3.8-flash") or "").strip()
 
+# Defensively handle misconfigured environments where the platform (or a copy/paste
+# mistake) sets the variable's value to the literal string "GEMINI_MODEL=<value>"
+# instead of just "<value>". Without this, the model name sent to the Gemini API
+# becomes malformed (e.g. "GEMINI_MODEL=gemini-3.8-flash"), producing a broken
+# request URL and a 401 UNAUTHENTICATED error.
+if "=" in GEMINI_MODEL and GEMINI_MODEL.split("=", 1)[0].strip().upper() == "GEMINI_MODEL":
+    GEMINI_MODEL = GEMINI_MODEL.split("=", 1)[1].strip()
+
 if not TELEGRAM_BOT_TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN is not set. Check your .env file.")
 if not GEMINI_API_KEY:
     raise RuntimeError("GEMINI_API_KEY is not set. Check your .env file.")
+
+# The Gemini API expects the model resource name in the form "models/<model-id>".
+GEMINI_MODEL_ID = GEMINI_MODEL if GEMINI_MODEL.startswith("models/") else f"models/{GEMINI_MODEL}"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
@@ -114,7 +125,7 @@ async def call_gemini(chat_id: int, prompt: str, *, use_preferences: bool = True
         if not request_allowed(chat_id):
             return "Too many requests. Please wait a minute and try again."
         kwargs = {
-            "model": GEMINI_MODEL,
+            "model": GEMINI_MODEL_ID,
             "contents": prompt,
         }
         if use_preferences:
@@ -134,7 +145,7 @@ async def call_gemini_with_history(chat_id: int, message: str) -> str:
             return "Too many requests. Please wait a minute and try again."
         try:
             chat = client.aio.chats.create(
-                model=GEMINI_MODEL,
+                model=GEMINI_MODEL_ID,
                 history=list(chat_histories[chat_id]),
                 config={"system_instruction": assistant_instruction(chat_id)},
             )
