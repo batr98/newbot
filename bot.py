@@ -51,9 +51,9 @@ from google import genai
 
 load_dotenv()
 
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip() or None
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip() or None
+GEMINI_MODEL = (os.getenv("GEMINI_MODEL", "gemini-3.8-flash") or "").strip()
 
 if not TELEGRAM_BOT_TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN is not set. Check your .env file.")
