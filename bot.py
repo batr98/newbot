@@ -21,7 +21,7 @@ Requirements:
 Environment variables (put them in a .env file, see .env.example):
   TELEGRAM_BOT_TOKEN  - token from @BotFather
   GEMINI_API_KEY      - API key from https://aistudio.google.com/apikey
-  GEMINI_MODEL        - optional, defaults to "gemini-2.5-flash"
+  GEMINI_MODEL        - optional, defaults to "gemini-3.8-flash"
 """
 
 import asyncio
@@ -53,7 +53,7 @@ load_dotenv()
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 if not TELEGRAM_BOT_TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN is not set. Check your .env file.")

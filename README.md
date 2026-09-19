@@ -48,7 +48,7 @@ Edit `.env`:
 ```
 TELEGRAM_BOT_TOKEN=123456789:ABCdefGhIJKlmNoPQRstuVwxyZ
 GEMINI_API_KEY=AIzaSy...
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 ```
 
 You can swap `GEMINI_MODEL` for another Gemini model available to your API key.
@@ -67,7 +67,7 @@ Telegram, find your bot, and send `/start`.
 1. Create a new Railway project and select **Deploy from GitHub repo**.
 2. Choose this repository. Railway will build it with the included `Dockerfile`.
 3. In Railway **Variables**, add `TELEGRAM_BOT_TOKEN`, `GEMINI_API_KEY`, and
-   optionally `GEMINI_MODEL=gemini-2.5-flash`.
+   optionally `GEMINI_MODEL=gemini-3.8-flash`.
 4. Deploy. This is a background worker using Telegram polling, so it does not
    require a public domain or a `PORT` variable.
 
